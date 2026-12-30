@@ -1,0 +1,54 @@
+:root{--ink:#14213d;--mute:#56617a;--line:#d5dae4;--paper:#fff;--desk:#eef1f6;--red:#b80d28;--green:#0b7a53;--orange:#b35300;--blue:#1f5fa8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{padding:40px 0 20px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 10px;letter-spacing:-.02em;font-weight:700}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--mute)}
+.warn{border:1.5px solid var(--red);color:var(--red);background:#fff;padding:9px 14px;font-weight:600;display:inline-block;margin:6px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:12px 12px;white-space:nowrap;font-size:15px}
+nav a:hover{background:#26365c}
+section{padding:44px 0 8px;scroll-margin-top:30px}
+.stage{background:var(--paper);border:1.5px solid var(--ink);margin-top:14px}
+#viewer{position:relative;height:min(68vh,620px);background:linear-gradient(#f8fafd,#e3e8f1);touch-action:pan-y}
+#viewer canvas{display:block;cursor:grab}
+#viewer-msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.zoom{margin-left:auto;display:flex;gap:8px}
+#layers{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px;border-top:1px solid var(--line);font-size:14.5px}
+#layers label{display:flex;align-items:center;gap:7px;min-height:32px;cursor:pointer}
+.sw{width:13px;height:13px;border:1px solid var(--ink)}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:#e5eaf3;font-size:14px}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.s{white-space:nowrap;font-weight:600}.ok{color:var(--green)}.ask{color:var(--orange)}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:16px}
+.sheets a{display:block;color:var(--ink);text-decoration:none}
+.sheets img{display:block;width:100%;height:auto;aspect-ratio:1632/1056;border:1px solid #b9c1d0;background:#fff}
+.sheets a:hover img{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.sheets span{display:block;padding:6px 0;font-size:15px}.sheets b{margin-right:8px}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.dl a{background:var(--ink);color:#fff;text-decoration:none;padding:11px 18px;font-weight:600}
+.dl a:hover{background:#26365c}
+.list{margin:12px 0 18px;padding-left:22px;max-width:76ch}.list li{margin-bottom:8px}
+code{background:#fff;border:1px solid var(--line);padding:1px 6px;font-size:14px;overflow-wrap:anywhere}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14.5px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff}
+dialog .bar{align-items:center}dialog .pan{overflow:auto;height:calc(100dvh - 66px)}
+dialog img{display:block;width:max(100%,1100px);height:auto}
+@media (max-width:600px){.wrap{padding:0 16px}#viewer{height:420px}h2{font-size:23px}.zoom{margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.stage,.dl{display:none}body{background:#fff}}

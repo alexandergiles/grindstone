@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Grindstone cabin: design v3.3</title>
+<meta name="description" content="Preliminary drawing set and 3D model for a two-story cabin on Grindstone Island, New York.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 17 16 4l13 13v11H3z' fill='%2314213d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><a href="#model">3D model</a><a href="#drawings">Drawings</a><a href="#answers">Code answers</a><a href="#changes">Changes</a><a href="#open">Still open</a><a href="#files">Files</a></div></nav>
+<div class="wrap">
+<header>
+<h1>Grindstone cabin</h1>
+<p class="lede">Two stories, 20 ft 3¾ in by 34 ft, on piers. Three bedrooms, two baths, 1,381 sq ft gross. Design v3.3, December 30, 2026.</p>
+<p class="warn">Preliminary. Not for construction until a New York licensed engineer reviews and seals the structure.</p>
+</header>
+<section id="model">
+<h2>3D model</h2>
+<p>Drag to turn it. Pick a view, or switch layers on and off.</p>
+<div class="stage">
+<div class="bar"><button type="button" data-view="outside" aria-pressed="true">Outside</button><button type="button" data-view="first" aria-pressed="false">First floor</button><button type="button" data-view="second" aria-pressed="false">Second floor</button><button type="button" data-view="structure" aria-pressed="false">Structure</button><button type="button" data-view="systems" aria-pressed="false">Plumbing and electrical</button><span class="zoom"><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zin" aria-label="Zoom in">+</button></span></div>
+<div id="viewer" role="img" aria-label="Interactive 3D model of the cabin"><p id="viewer-msg">Loading the model…</p></div>
+<div id="layers" aria-label="Model layers"></div>
+</div>
+</section>
+<section id="drawings">
+<h2>Drawing set</h2>
+<p>Fourteen sheets, sized for 17 x 11 paper. Select one to enlarge it.</p>
+<div class="dl"><a href="downloads/grindstone-v3.3-drawings.pdf">Download the full set (PDF)</a></div>
+<div class="sheets">
+<a href="sheets/G1.svg" data-sheet="G1" data-title="Cover, criteria and index"><img loading="lazy" src="sheets/G1.svg" alt="G1, Cover, criteria and index" width="1632" height="1056"><span><b>G1</b>Cover, criteria and index</span></a>
+<a href="sheets/C1.svg" data-sheet="C1" data-title="Site plan"><img loading="lazy" src="sheets/C1.svg" alt="C1, Site plan" width="1632" height="1056"><span><b>C1</b>Site plan</span></a>
+<a href="sheets/S1.svg" data-sheet="S1" data-title="Foundation and first floor framing"><img loading="lazy" src="sheets/S1.svg" alt="S1, Foundation and first floor framing" width="1632" height="1056"><span><b>S1</b>Foundation and first floor framing</span></a>
+<a href="sheets/S2.svg" data-sheet="S2" data-title="Second floor framing"><img loading="lazy" src="sheets/S2.svg" alt="S2, Second floor framing" width="1632" height="1056"><span><b>S2</b>Second floor framing</span></a>
+<a href="sheets/S3.svg" data-sheet="S3" data-title="Roof framing"><img loading="lazy" src="sheets/S3.svg" alt="S3, Roof framing" width="1632" height="1056"><span><b>S3</b>Roof framing</span></a>
+<a href="sheets/A1.svg" data-sheet="A1" data-title="First floor plan"><img loading="lazy" src="sheets/A1.svg" alt="A1, First floor plan" width="1632" height="1056"><span><b>A1</b>First floor plan</span></a>
+<a href="sheets/A2.svg" data-sheet="A2" data-title="Second floor plan"><img loading="lazy" src="sheets/A2.svg" alt="A2, Second floor plan" width="1632" height="1056"><span><b>A2</b>Second floor plan</span></a>
+<a href="sheets/A3.svg" data-sheet="A3" data-title="South and east elevations"><img loading="lazy" src="sheets/A3.svg" alt="A3, South and east elevations" width="1632" height="1056"><span><b>A3</b>South and east elevations</span></a>
+<a href="sheets/A4.svg" data-sheet="A4" data-title="North and west elevations"><img loading="lazy" src="sheets/A4.svg" alt="A4, North and west elevations" width="1632" height="1056"><span><b>A4</b>North and west elevations</span></a>
+<a href="sheets/A5.svg" data-sheet="A5" data-title="Building sections"><img loading="lazy" src="sheets/A5.svg" alt="A5, Building sections" width="1632" height="1056"><span><b>A5</b>Building sections</span></a>
+<a href="sheets/A6.svg" data-sheet="A6" data-title="Schedules and energy"><img loading="lazy" src="sheets/A6.svg" alt="A6, Schedules and energy" width="1632" height="1056"><span><b>A6</b>Schedules and energy</span></a>
+<a href="sheets/P1.svg" data-sheet="P1" data-title="Plumbing"><img loading="lazy" src="sheets/P1.svg" alt="P1, Plumbing" width="1632" height="1056"><span><b>P1</b>Plumbing</span></a>
+<a href="sheets/E1.svg" data-sheet="E1" data-title="Electrical plans"><img loading="lazy" src="sheets/E1.svg" alt="E1, Electrical plans" width="1632" height="1056"><span><b>E1</b>Electrical plans</span></a>
+<a href="sheets/E2.svg" data-sheet="E2" data-title="Panel schedule and load"><img loading="lazy" src="sheets/E2.svg" alt="E2, Panel schedule and load" width="1632" height="1056"><span><b>E2</b>Panel schedule and load</span></a>
+</div>
+</section>
+<section id="answers">
+<h2>Code questions, answered as far as public data allows</h2>
+<p>These are working values for design. The town’s own numbers replace them once confirmed.</p>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Answer used</th><th>Why</th><th>Status</th></tr></thead><tbody>
+<tr><td>Zoning district</td><td>Agricultural and Island Residential, at the proposed spot. The river third of the lot is Marine Residential.</td><td>Town code puts the line 400 ft inland of the high water mark. The cabin is about 465 ft inland. <a href="https://ecode360.com/31888376">Town zoning</a>.</td><td class="s ok">Likely</td></tr>
+<tr><td>Setbacks and height</td><td>Not found. The cabin now sits 60 ft from both long lot lines. The ridge is about 27 ft 5 in above grade.</td><td>The town’s dimensional table still needs checking. Minutes show a 15 ft side setback enforced on another lot. <a href="https://townofclaytonny.gov/download/zoning-minutes-2024-08-19/">2024 minutes</a>.</td><td class="s ask">Ask town</td></tr>
+<tr><td>Buildable lot and access</td><td>Unknown. The tax map does not show clear road frontage.</td><td>Check the deed for a recorded right-of-way that includes utilities.</td><td class="s ask">Check deed</td></tr>
+<tr><td>Code edition</td><td>2025 Residential Code of New York State</td><td>In force for permit applications since December 31, 2025. <a href="https://dos.ny.gov/2026-01-nycrr-changes-2025-codes">NY Dept. of State</a>.</td><td class="s ok">Confirmed</td></tr>
+<tr><td>Ground snow load</td><td>57 psf</td><td>ASCE 7-22 gives 81.5 psf at the site. Times 0.7 for allowable stress design, that is 57. New York’s map minimum is 50. The larger governs. <a href="https://dos.ny.gov/system/files/documents/2025/07/2025rcnys_noa_2025-07-24_compressed.pdf">Code R301.2.3</a>.</td><td class="s ok">Site value</td></tr>
+<tr><td>Wind</td><td>115 mph, Exposure C</td><td>The site value is 107 mph. This design uses 115 for margin and Exposure C for open farmland. <a href="https://ascehazardtool.org/">ASCE hazard data</a>.</td><td class="s ok">Site value</td></tr>
+<tr><td>Frost depth</td><td>48 in</td><td>Typical for upstate New York. The town sets the official number. Footings on solid rock are exempt. <a href="https://dos.ny.gov/system/files/documents/2025/07/2025rcnys_noa_2025-07-24_compressed.pdf">Code R403.1.4.1</a>.</td><td class="s ask">Ask town</td></tr>
+<tr><td>Seismic category</td><td>B</td><td>USGS lookup for the site with default soil. <a href="https://earthquake.usgs.gov/ws/designmaps/">USGS</a>.</td><td class="s ok">Site value</td></tr>
+<tr><td>Soil bearing</td><td>1,500 psf</td><td>Code default for clay and silt. USDA maps silt loam at the cabin, and clay over rock at about 27 in downhill. <a href="https://websoilsurvey.nrcs.usda.gov/">USDA soil survey</a>.</td><td class="s ask">Test pit</td></tr>
+<tr><td>Engineer’s stamp</td><td>Needed for the roof, posts, beams, piers and stair header</td><td>The town requires a stamp above 1,500 sq ft or for unusual construction. This is 1,381 sq ft gross with an engineered ridge. <a href="https://townofclaytonny.gov/wp-content/uploads/2021/06/Info-for-Permit.pdf">Town checklist</a>.</td><td class="s ask">Ask town</td></tr>
+<tr><td>Electrical inspection</td><td>A third-party electrical inspection agency</td><td>The town names the agencies it accepts. Ask which ones travel to the island.</td><td class="s ask">Ask town</td></tr>
+</tbody></table></div>
+</section>
+<section id="changes">
+<h2>What changed from v3.1</h2>
+<div class="scroll"><table><thead><tr><th>Part</th><th>v3.1</th><th>v3.3</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Foundation</td><td>None</td><td>18 concrete piers under three beam lines</td><td>2x12 joists cannot span 20 ft without a center beam</td></tr>
+<tr><td>Roof</td><td>2x6 frames at 24 in, tied at mid-height</td><td>2x10 rafters at 16 in on a ridge beam and three posts</td><td>Snow no longer pushes the side walls outward</td></tr>
+<tr><td>Living room</td><td>Open</td><td>One post, 13 ft 6 in from the east wall</td><td>Carries the ridge beam to its own pier</td></tr>
+<tr><td>Second floor joists</td><td>5½ in off the grid</td><td>Aligned with studs, joists and plywood seams</td><td>Lets the plumbing stack run straight</td></tr>
+<tr><td>Stair</td><td>About 53 in of headroom at worst</td><td>Open to the rafters, 14 even risers</td><td>Meets the 80 in minimum</td></tr>
+<tr><td>East bedrooms</td><td>No windows</td><td>One egress window each</td><td>Required for sleeping rooms</td></tr>
+<tr><td>East bedroom wall</td><td>At 15 ft</td><td>Moved 20 in east</td><td>Keeps a 36 in hall beside the wider stair opening</td></tr>
+<tr><td>Baths</td><td>One</td><td>Two, sharing one stack</td><td>Three bedrooms upstairs</td></tr>
+<tr><td>Location on lot</td><td>10 ft from the southwest line</td><td>60 ft from both long sides</td><td>Room for any likely setback</td></tr>
+<tr><td>Back door</td><td>Not assigned a swing</td><td>Swings against the utility wall</td><td>Keeps the electrical panel clear</td></tr>
+</tbody></table></div>
+</section>
+<section id="open">
+<h2>Still open</h2>
+<ul class="list">
+<li><b>Engineer:</b> review the ridge beam and posts, pier and beam design, stair header, uplift and lateral bracing.</li>
+<li><b>Town:</b> setbacks, height limit, access, frost depth and snow load.</li>
+<li><b>Site:</b> survey, test pit, percolation test, power route, water source.</li>
+<li><b>I-joist supplier:</b> 20 ft span and the drain holes under the upper bath.</li>
+<li><b>Owner:</b> seasonal or year-round use, finishes, final kitchen and bath layouts.</li>
+</ul>
+</section>
+<section id="files">
+<h2>Files</h2>
+<div class="dl"><a href="downloads/grindstone-v3.3-drawings.pdf">Drawing set (PDF)</a><a href="downloads/grindstone_v3.3.rb" download>SketchUp script (.rb)</a></div>
+<p>The script updates the v3.1 model in desktop SketchUp. Open a copy of v3.1, then in the Ruby Console run <code>load '/full/path/to/grindstone_v3.3.rb'</code>. Old parts are hidden, and one Undo reverses it. It was tested against a stand-in for SketchUp, so report any error it shows.</p>
+</section>
+<footer>Lot lines from the state tax map, terrain from USGS lidar, soils from USDA. Approximate until surveyed.</footer>
+</div>
+<dialog id="big" aria-labelledby="big-t"><div class="bar"><strong id="big-t"></strong><span class="zoom"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="close">Close</button></span></div><div class="pan"><img id="big-i" alt=""></div></dialog>
+<script type="module" src="assets/viewer.js"></script>
+<script>
+(function(){
+var d=document.getElementById('big'),im=document.getElementById('big-i'),t=document.getElementById('big-t'),a=[].slice.call(document.querySelectorAll('[data-sheet]')),i=0;
+function go(n){i=(n+a.length)%a.length;im.src=a[i].getAttribute('href');im.alt=a[i].dataset.title;t.textContent=a[i].dataset.sheet+'  '+a[i].dataset.title;}
+a.forEach(function(e,n){e.addEventListener('click',function(v){if(v.metaKey||v.ctrlKey||!d.showModal)return;v.preventDefault();go(n);d.showModal();});});
+document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};document.getElementById('close').onclick=function(){d.close()};
+d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});
+})();
+</script>
+</body>
+</html>
