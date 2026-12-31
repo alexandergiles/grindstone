@@ -1,8 +1,6 @@
 # Grindstone cabin
 
-Preliminary design v3.3 for a two-story cabin on Grindstone Island, New York.
-
-**Not for construction** until a New York licensed engineer reviews and seals the structure.
+Design v3.3 for a two-story cabin on Grindstone Island, New York.
 
 - `index.html`: the site, with a 3D model, drawings and code answers
 - `sheets/`: 14 drawing sheets as SVG

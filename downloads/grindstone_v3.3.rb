@@ -1,5 +1,4 @@
-# Grindstone v3.3 - permit-ready concept: stair, floors, engineered-ridge roof, piers, two baths, plumbing, electrical
-# PRELIMINARY. Structural members need review and seal by a New York licensed engineer.
+# Grindstone v3.3 - stair, floors, ridge beam roof, piers, two baths, plumbing, electrical
 # Desktop SketchUp: open a COPY of grindstone_v3.1_platform, then Extensions > Developer > Ruby Console:
 #   load '/full/path/to/grindstone_v3.3.rb'
 # Units are inches. X = south to north, Y = east to west, Z = up, in the cabin's own axes.
