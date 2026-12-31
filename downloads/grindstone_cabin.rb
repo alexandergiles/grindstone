@@ -1,10 +1,10 @@
-# Grindstone v3.3 - stair, floors, ridge beam roof, piers, two baths, plumbing, electrical
+# Grindstone v3.4 - stair, floors, ridge beam roof, piers, two baths, plumbing, electrical
 # Desktop SketchUp: open a COPY of grindstone_v3.1_platform, then Extensions > Developer > Ruby Console:
-#   load '/full/path/to/grindstone_v3.3.rb'
+#   load '/full/path/to/grindstone_cabin.rb'
 # Units are inches. X = south to north, Y = east to west, Z = up, in the cabin's own axes.
 # Old parts are hidden, nothing is deleted. One Undo reverses everything.
 
-module GrindstoneV33
+module GrindstoneV34
   WIDTH = 243.75
   LENGTH = 408.0
   F1 = 12.0            # first floor subfloor
@@ -29,12 +29,12 @@ module GrindstoneV33
       shell = model.entities.grep(Sketchup::ComponentInstance).concat(model.entities.grep(Sketchup::Group))
       floor1 = shell.find { |i| i.definition.name == '1F' }
       raise 'Could not find the 1F group. Open the grindstone v3.1 model first.' unless floor1
-      model.start_operation('Grindstone v3.3', true)
+      model.start_operation('Grindstone v3.4', true)
       begin
         hide_old(shell)
         @model = model
         @root = model.entities.add_group
-        @root.name = 'Grindstone v3.3'
+        @root.name = 'Grindstone v3.4'
         foundation; framing; subfloor; side_walls; gables; walls; roof; sheathing; stair; fixtures; plumbing; electrical
         @root.transformation = floor1.transformation
         model.commit_operation
@@ -57,7 +57,7 @@ module GrindstoneV33
       g = @root.entities.add_group
       g.name = name
       g.layer = @model.layers[tag] || @model.layers.add(tag)
-      m = @model.materials["v3.3 #{tag}"] || @model.materials.add("v3.3 #{tag}")
+      m = @model.materials["v3.4 #{tag}"] || @model.materials.add("v3.4 #{tag}")
       m.color = color
       m.alpha = alpha
       g.material = m
@@ -96,7 +96,7 @@ module GrindstoneV33
     end
 
     def ijoist(name, x, y, along)
-      t = 'v3.3 2F framing'
+      t = 'v3.4 2F framing'
       c = 'BurlyWood'
       z0 = 112.5
       z1 = 124.25
@@ -113,7 +113,7 @@ module GrindstoneV33
     end
 
     def framing
-      t = 'v3.3 2F framing'
+      t = 'v3.4 2F framing'
       z = [112.5, 124.25]
       box(t, 'rim S', 'BurlyWood', [0, 1.25], [0, LENGTH], z)
       box(t, 'rim N', 'BurlyWood', [WIDTH - 1.25, WIDTH], [0, LENGTH], z)
@@ -131,7 +131,7 @@ module GrindstoneV33
     end
 
     def subfloor
-      t = 'v3.3 2F subfloor'
+      t = 'v3.4 2F subfloor'
       z = [124.25, F2]
       box(t, 'subfloor east', 'Tan', [0, WIDTH], [0, HOLE[1]], z)
       box(t, 'subfloor west', 'Tan', [0, WIDTH], [HOLE[2], LENGTH], z)
@@ -149,11 +149,11 @@ module GrindstoneV33
       o = [[5.5, F2]]
       doors.each { |a, b| o.push([a, F2], [a, head], [b, head], [b, F2]) }
       o.push([238.25, F2], [238.25, under(238.25)], [WIDTH - (top - 157.0), top], [top - 157.0, top], [5.5, under(5.5)])
-      slab('v3.3 2F walls', name, 'WhiteSmoke', o, y)
+      slab('v3.4 2F walls', name, 'WhiteSmoke', o, y)
     end
 
     def walls
-      t = 'v3.3 2F walls'
+      t = 'v3.4 2F walls'
       c = 'WhiteSmoke'
       cross_wall('east bedrooms wall', [160.25, 164.75], [[73.1, 105.1], [136.85, 168.85]], 205.0)
       cross_wall('west bedroom wall, 2x6 for stack', [290.75, 297.25], [[95.15, 127.15]], 205.0)
@@ -163,10 +163,10 @@ module GrindstoneV33
       slab(t, 'upper bath east wall', c, [[30.0, F2], [94.5, F2], [94.5, under(94.5)], [30.0, under(30.0)]], [200.75, 205.25])
       box(t, 'upper bath knee wall', c, [30.0, 34.5], [205.25, 290.75], [F2, under(30.0)])
       wall_y(t, 'upper bath hall wall', c, [90.0, 94.5], [205.25, 290.75], [F2, under(90.0)], [[242.0, 272.0, 205.0]])
-      t = 'v3.3 1F walls'
+      t = 'v3.4 1F walls'
       z = [F1, 112.5]
       box(t, 'bath east wall', c, [5.5, 91.5], [278.5, 283.0], z)
-      wall_y(t, 'wet wall 2x6', c, [85.0, 91.5], [283.0, 402.5], z, [[315.0, 345.0, 94.5]])
+      wall_y(t, 'wet wall 2x6', c, [85.0, 91.5], [283.0, 402.5], z, [[315.25, 345.25, 94.5]])
       wall_y(t, 'hall north wall', c, [128.5, 133.0], [286.75, 402.5], z, [[330.0, 362.0, 94.5]])
       box(t, 'utility east wall', c, [133.0, 238.25], [286.75, 291.25], z)
     end
@@ -184,7 +184,7 @@ module GrindstoneV33
 
     # existing second floor side walls, redrawn so the old options group can stay hidden
     def side_walls
-      t = 'v3.3 2F framing'
+      t = 'v3.4 2F framing'
       c = 'BurlyWood'
       [[0.0, 5.5], [WIDTH - 5.5, WIDTH]].each do |x|
         [[F2, 126.5], [157.5, 159.0], [159.0, 160.5]].each { |z| box(t, 'side wall plate', c, x, [0, LENGTH], z) }
@@ -197,7 +197,7 @@ module GrindstoneV33
     HEAD = 205.0
 
     def gables
-      t = 'v3.3 2F framing'
+      t = 'v3.4 2F framing'
       c = 'BurlyWood'
       GABLES.each do |side, (y, wins)|
         box(t, "#{side} gable plate", c, [5.5, 238.25], y, [F2, 126.5])
@@ -224,7 +224,7 @@ module GrindstoneV33
     end
 
     def roof
-      t = 'v3.3 Roof framing'
+      t = 'v3.4 Roof framing'
       c = 'BurlyWood'
       ys = (1..25).map { |k| 16.0 * k } + [0.75, 407.25]
       half = [[-10.0, 147.0], [0.0, 157.0], [0.0, 160.5], [3.5, 160.5], [119.25, 276.25], [119.25, 289.33], [-10.0, 160.08]]
@@ -235,7 +235,7 @@ module GrindstoneV33
       box(t, 'ridge beam, 3-ply 1-3/4 x 16 LVL', 'Peru', [119.25, 124.5], [0.0, LENGTH], [RIDGE_BOT, 289.33])
       box(t, 'ridge post, second floor', 'Peru', [119.25, 124.5], [159.875, 165.125], [F2, RIDGE_BOT])
       box(t, 'ridge post, first floor', 'Peru', [119.25, 124.5], [159.875, 165.125], [F1, 112.5])
-      t = 'v3.3 Roof surface'
+      t = 'v3.4 Roof surface'
       deck = [[-11.5, 158.58], [121.875, 291.96], [121.875, 293.02], [-11.5, 159.64]]
       slab(t, 'roof S', 'FireBrick', deck, [-12.0, 420.0])
       slab(t, 'roof N', 'FireBrick', deck.map { |x, z| [WIDTH - x, z] }.reverse, [-12.0, 420.0])
@@ -256,7 +256,7 @@ module GrindstoneV33
     end
 
     def sheathing
-      t = 'v3.3 Sheathing'
+      t = 'v3.4 Sheathing'
       c = 'CadetBlue'
       [[[-0.5, 0.0], SOUTH], [[WIDTH, WIDTH + 0.5], NORTH_W]].each do |x, op|
         strips(op, 0.0, LENGTH) do |a, b, cuts|
@@ -280,7 +280,7 @@ module GrindstoneV33
     GRADE = -36.0
 
     def foundation
-      t = 'v3.3 Foundation'
+      t = 'v3.4 Foundation'
       [2.25, 121.875, WIDTH - 2.25].each_with_index do |x, i|
         box(t, 'beam, 3-ply 2x12 treated', 'DarkKhaki', [x - 2.25, x + 2.25], [0, LENGTH], [-11.25, 0.0])
         (i == 1 ? CENTER_Y : PIERS_Y).each do |y|
@@ -299,7 +299,7 @@ module GrindstoneV33
     end
 
     def flight(name, y, x0, dir, z0, n)
-      t = 'v3.3 Stair'
+      t = 'v3.4 Stair'
       saw = [[x0, z0]]
       (1..n).each do |i|
         top = z0 + RISE * i - 1.0
@@ -315,7 +315,7 @@ module GrindstoneV33
     end
 
     def stair
-      t = 'v3.3 Stair'
+      t = 'v3.4 Stair'
       a = F1 + 6 * RISE
       b = F1 + 7 * RISE
       flight('lower', LEG1, BASE_X, 1, F1, 5)
@@ -331,7 +331,7 @@ module GrindstoneV33
     end
 
     def fixtures
-      t = 'v3.3 Fixtures'
+      t = 'v3.4 Fixtures'
       w = 'White'
       z = F1 + 0.5
       u = F2 + 0.5
@@ -351,7 +351,7 @@ module GrindstoneV33
     end
 
     def plumbing
-      t = 'v3.3 Plumbing'
+      t = 'v3.4 Plumbing'
       c = 'MediumSeaGreen'
       sx, sy = STACK
       up = 216.0
@@ -371,47 +371,173 @@ module GrindstoneV33
       pipe(t, 'vanity drop', c, [sx, 392.0, 4.4], [sx, 392.0, m.call(392.0)], 2.375)
       pipe(t, 'laundry branch 2 in', c, [214.0, 311.0, 6.5], [sx, 311.0, 3.9], 2.375)
       pipe(t, 'laundry drop', c, [sx, 311.0, 3.9], [sx, 311.0, m.call(311.0)], 2.375)
-      pipe(t, 'bath vent riser 2 in', c, [sx, 376.0, 3.7], [sx, 376.0, 104.0], 2.375)
-      pipe(t, 'bath vent to stack 2 in', c, [sx, 376.0, 104.0], [sx, sy, 105.0], 2.375)
+      pipe(t, 'bath vent riser 2 in', c, [sx, 376.0, 3.7], [sx, 376.0, 119.3], 2.375)
+      pipe(t, 'bath vent run 2 in', c, [sx, 376.0, 119.3], [77.0, 376.0, 119.4], 2.375)
+      pipe(t, 'bath vent run in second floor joists 2 in', c, [77.0, 376.0, 119.4], [77.0, sy, 120.0], 2.375)
+      pipe(t, 'bath vent rise in bedroom wall 2 in', c, [77.0, sy, 120.0], [77.0, sy, 170.0], 2.375)
+      pipe(t, 'bath vent to stack 2 in', c, [77.0, sy, 170.0], [sx, sy, 170.5], 2.375)
+      pipe(t, 'upper vanity run 2 in', c, [44.0, 264.0, 120.0], [83.0, 264.0, 119.0], 2.375)
       pipe(t, 'upper toilet drop 3 in', c, [74.0, 278.25, 125.0], [74.0, 278.25, 119.0], 3.5)
       pipe(t, 'upper toilet run 3 in', c, [74.0, 278.25, 119.0], [sx, 278.25, 118.7], 3.5)
       pipe(t, 'upper toilet to stack 3 in', c, [sx, 278.25, 118.7], [sx, sy, 118.4], 3.5)
-      pipe(t, 'upper shower run 2 in', c, [69.0, 216.0, 120.3], [82.0, 216.0, 120.0], 2.375)
-      pipe(t, 'upper shower to stack 2 in', c, [82.0, 216.0, 120.0], [82.0, sy, 118.4], 2.375)
+      pipe(t, 'upper shower run 2 in', c, [69.0, 216.0, 120.3], [83.0, 216.0, 120.0], 2.375)
+      pipe(t, 'upper shower to stack 2 in', c, [83.0, 216.0, 120.0], [83.0, sy, 118.4], 2.375)
+      pipe(t, 'upper shower tie 2 in', c, [83.0, sy, 118.4], [sx, sy, 118.2], 2.375)
       pipe(t, 'toilet flange', 'SteelBlue', [73.0, 376.0, 12.0], [73.0, 376.0, 12.5], 7.0)
       pipe(t, 'upper toilet flange', 'SteelBlue', [74.0, 278.25, 125.0], [74.0, 278.25, 125.5], 7.0)
-      s = 'v3.3 Water supply'
+      s = 'v3.4 Water supply'
       pipe(s, 'cold trunk 3/4 PEX', 'RoyalBlue', [200.0, 392.0, 6.0], [92.0, 392.0, 6.0], 0.875)
       pipe(s, 'hot trunk 3/4 PEX', 'Tomato', [200.0, 389.0, 6.0], [92.0, 389.0, 6.0], 0.875)
     end
 
-    # receptacles [x, y, z above floor, floor, kind]
+    # device: [x, y, height above floor, floor, kind, circuit]
     DEVICES = [
-      [8, 30, 16, 1, 'R'], [8, 134, 6, 1, 'R'], [8, 164, 44, 1, 'G'], [8, 192, 44, 1, 'G'], [8, 248, 44, 1, 'R'],
-      [20, 6, 16, 1, 'R'], [92, 6, 16, 1, 'R'], [222, 6, 16, 1, 'R'], [236, 40, 16, 1, 'R'], [236, 120, 16, 1, 'R'], [236, 190, 16, 1, 'R'],
-      [60, 277, 16, 1, 'R'], [127, 306, 16, 1, 'R'], [52, 401, 44, 1, 'G'], [236, 345, 44, 1, 'G'], [180, 293, 16, 1, 'R'], [236, 300, 40, 1, 'G'],
-      [40, 6, 16, 2, 'R'], [108, 6, 16, 2, 'R'], [10, 80, 16, 2, 'R'], [40, 158, 16, 2, 'R'], [118, 90, 16, 2, 'R'],
-      [138, 6, 16, 2, 'R'], [205, 6, 16, 2, 'R'], [234, 80, 16, 2, 'R'], [205, 158, 16, 2, 'R'], [126, 90, 16, 2, 'R'],
-      [40, 299, 16, 2, 'R'], [10, 350, 16, 2, 'R'], [70, 401, 16, 2, 'R'], [170, 401, 16, 2, 'R'], [234, 350, 16, 2, 'R'], [170, 299, 16, 2, 'R'],
-      [36, 278, 42, 2, 'G'], [97, 225, 16, 2, 'R'], [54, -2, 30, 1, 'W'], [130, 410, 30, 1, 'W']
+      [8, 134, 6, 1, 'H', 1],
+      [223, 374, 58, 1, 'E', 2],
+      [200, 413, 30, 1, 'E', 3],
+      [9, 341, 5, 1, 'E', 4],
+      [235, 330, 5, 1, 'E', 4],
+      [236, 314, 40, 1, 'H', 5],
+      [200, 399, 48, 1, 'E', 6],
+      [8, 206, 20, 1, 'G', 7],
+      [8, 262, 40, 1, 'G', 8],
+      [8, 146, 72, 1, 'G', 9],
+      [8, 164, 44, 1, 'G', 10],
+      [60, 277, 44, 1, 'G', 11],
+      [8, 192, 44, 1, 'G', 11],
+      [236, 300, 40, 1, 'G', 12],
+      [52, 401, 44, 1, 'G', 13],
+      [236, 190, 16, 1, 'R', 15],
+      [236, 120, 16, 1, 'R', 15],
+      [236, 40, 16, 1, 'R', 15],
+      [222, 6, 16, 1, 'R', 15],
+      [92, 6, 16, 1, 'R', 15],
+      [20, 6, 16, 1, 'R', 15],
+      [8, 30, 16, 1, 'R', 15],
+      [8, 105, 16, 1, 'R', 15],
+      [200, 203, 16, 1, 'R', 15],
+      [84, 366, -8, 1, 'E', 20],
+      [130, 410, 30, 1, 'W', 21],
+      [54, -2, 30, 1, 'W', 21],
+      [48, 413, 30, 1, 'E', 22],
+      [104, 413, 30, 1, 'E', 23],
+      [127, 306, 16, 1, 'R', 25],
+      [180, 293, 16, 1, 'R', 25],
+      [236, 345, 44, 1, 'G', 25],
+      [36, 272, 42, 2, 'G', 14],
+      [37, 285, 8, 2, 'E', 4],
+      [236, 330, 5, 2, 'E', 4],
+      [126, 90, 16, 2, 'R', 16],
+      [118, 90, 16, 2, 'R', 16],
+      [40, 158, 16, 2, 'R', 16],
+      [10, 80, 16, 2, 'R', 16],
+      [40, 6, 16, 2, 'R', 16],
+      [108, 6, 16, 2, 'R', 16],
+      [138, 6, 16, 2, 'R', 16],
+      [205, 6, 16, 2, 'R', 16],
+      [234, 80, 16, 2, 'R', 16],
+      [205, 158, 16, 2, 'R', 16],
+      [97, 225, 16, 2, 'R', 17],
+      [40, 299, 16, 2, 'R', 17],
+      [10, 350, 16, 2, 'R', 17],
+      [70, 401, 16, 2, 'R', 17],
+      [170, 401, 16, 2, 'R', 17],
+      [234, 350, 16, 2, 'R', 17],
+      [170, 299, 16, 2, 'R', 17]
     ].freeze
-    ALARMS = [[60, 80, 2], [180, 80, 2], [122, 350, 2], [118, 235, 2], [110, 230, 1]].freeze
+    ALARMS = [[60, 80, 2], [180, 110, 2], [122, 372, 2], [124, 252, 2], [118, 240, 1]].freeze
+    LIGHTS = [[70, 80, 1], [180, 80, 1], [80, 190, 1], [30, 221, 1], [110, 350, 1], [50, 342, 1], [190, 345, 1], [200, 250, 1], [80, -6, 1], [134, 414, 1], [75, 90, 2], [180, 90, 2], [72, 250, 2], [118, 215, 2], [90, 350, 2], [170, 350, 2]].freeze
+    # cable route: [circuit, [x, y], [x, y], ...] in the second floor joists
+    ROUTES = [
+      [1, [91.0, 305.0], [111.0, 305.0], [111.0, 262.0], [52.0, 262.0], [52.0, 134.0], [8.0, 134.0]],
+      [2, [91.0, 305.0], [105.0, 305.0], [105.0, 366.0], [223.0, 366.0], [223.0, 374.0]],
+      [3, [91.0, 305.0], [100.0, 305.0], [100.0, 374.0], [190.0, 374.0], [190.0, 406.0], [200.0, 406.0], [200.0, 413.0]],
+      [4, [91.0, 305.0], [95.0, 305.0], [95.0, 362.0], [78.0, 362.0], [78.0, 341.0], [9.0, 341.0]],
+      [4, [95.0, 362.0], [235.0, 362.0], [235.0, 330.0]],
+      [4, [78.0, 341.0], [80.0, 341.0], [80.0, 306.0], [54.0, 306.0], [54.0, 285.0], [37.0, 285.0]],
+      [4, [95.0, 362.0], [95.0, 340.0], [231.0, 340.0], [231.0, 330.0], [236.0, 330.0]],
+      [5, [91.0, 305.0], [107.5, 305.0], [107.5, 328.0], [142.0, 328.0], [142.0, 314.0], [236.0, 314.0]],
+      [6, [91.0, 305.0], [102.5, 305.0], [102.5, 370.0], [200.0, 370.0], [200.0, 399.0]],
+      [7, [91.0, 305.0], [103.2, 305.0], [103.2, 269.8], [42.4, 269.8], [42.4, 206.0], [8.0, 206.0]],
+      [8, [91.0, 305.0], [98.0, 305.0], [98.0, 275.0], [36.0, 275.0], [36.0, 262.0], [8.0, 262.0]],
+      [9, [91.0, 305.0], [108.4, 305.0], [108.4, 264.6], [48.8, 264.6], [48.8, 146.0], [8.0, 146.0]],
+      [10, [91.0, 305.0], [105.8, 305.0], [105.8, 267.2], [45.6, 267.2], [45.6, 164.0], [8.0, 164.0]],
+      [11, [91.0, 305.0], [100.6, 305.0], [100.6, 277.0], [60.0, 277.0]],
+      [11, [60.0, 277.0], [39.2, 277.0], [39.2, 192.0], [8.0, 192.0]],
+      [12, [91.0, 305.0], [110.0, 305.0], [110.0, 325.0], [139.0, 325.0], [139.0, 299.0], [228.0, 299.0], [228.0, 300.0], [236.0, 300.0]],
+      [13, [91.0, 305.0], [91.0, 318.0], [82.0, 318.0], [82.0, 398.0], [52.0, 398.0], [52.0, 401.0]],
+      [14, [91.0, 305.0], [94.0, 305.0], [94.0, 302.0], [58.0, 302.0], [58.0, 272.0], [36.0, 272.0]],
+      [15, [91.0, 305.0], [115.0, 305.0], [115.0, 200.0], [231.0, 200.0], [231.0, 190.0], [236.0, 190.0]],
+      [15, [231.0, 190.0], [231.0, 120.0], [236.0, 120.0]],
+      [15, [231.0, 120.0], [231.0, 40.0], [236.0, 40.0]],
+      [15, [231.0, 40.0], [231.0, 11.0], [222.0, 11.0], [222.0, 6.0]],
+      [15, [222.0, 11.0], [92.0, 11.0], [92.0, 6.0]],
+      [15, [92.0, 11.0], [20.0, 11.0], [20.0, 6.0]],
+      [15, [20.0, 11.0], [13.0, 11.0], [13.0, 30.0], [8.0, 30.0]],
+      [15, [13.0, 30.0], [13.0, 105.0], [8.0, 105.0]],
+      [15, [200.0, 200.0], [200.0, 203.0]],
+      [16, [91.0, 305.0], [112.0, 305.0], [112.0, 174.0], [122.0, 174.0], [122.0, 90.0], [126.0, 90.0]],
+      [16, [122.0, 90.0], [118.0, 90.0]],
+      [16, [112.0, 174.0], [112.0, 168.0], [40.0, 168.0], [40.0, 158.0]],
+      [16, [40.0, 158.0], [15.0, 158.0], [15.0, 80.0], [10.0, 80.0]],
+      [16, [15.0, 80.0], [15.0, 11.0], [40.0, 11.0], [40.0, 6.0]],
+      [16, [40.0, 11.0], [108.0, 11.0], [108.0, 6.0]],
+      [16, [108.0, 11.0], [138.0, 11.0], [138.0, 6.0]],
+      [16, [138.0, 11.0], [205.0, 11.0], [205.0, 6.0]],
+      [16, [205.0, 11.0], [229.0, 11.0], [229.0, 80.0], [234.0, 80.0]],
+      [16, [229.0, 80.0], [229.0, 154.0], [205.0, 154.0], [205.0, 158.0]],
+      [17, [91.0, 305.0], [104.0, 305.0], [104.0, 225.0], [97.0, 225.0]],
+      [17, [91.0, 305.0], [91.0, 309.0], [40.0, 309.0], [40.0, 299.0]],
+      [17, [40.0, 309.0], [15.0, 309.0], [15.0, 350.0], [10.0, 350.0]],
+      [17, [15.0, 350.0], [15.0, 396.0], [70.0, 396.0], [70.0, 401.0]],
+      [17, [70.0, 396.0], [170.0, 396.0], [170.0, 401.0]],
+      [17, [170.0, 396.0], [229.0, 396.0], [229.0, 350.0], [234.0, 350.0]],
+      [17, [229.0, 350.0], [229.0, 304.0], [170.0, 304.0], [170.0, 299.0]],
+      [20, [91.0, 305.0], [91.0, 322.0], [84.0, 322.0], [84.0, 366.0]],
+      [21, [91.0, 305.0], [118.0, 305.0], [118.0, 404.0], [130.0, 404.0], [130.0, 410.0]],
+      [21, [118.0, 305.0], [118.0, 196.0], [118.0, 16.0], [54.0, 16.0], [54.0, -2.0]],
+      [22, [91.0, 305.0], [91.0, 326.0], [79.0, 326.0], [79.0, 404.0], [48.0, 404.0], [48.0, 413.0]],
+      [23, [91.0, 305.0], [97.5, 305.0], [97.5, 378.0], [104.0, 378.0], [104.0, 413.0]],
+      [25, [91.0, 305.0], [121.0, 305.0], [127.0, 305.0], [127.0, 306.0]],
+      [25, [127.0, 306.0], [136.0, 306.0], [136.0, 296.0], [180.0, 296.0], [180.0, 293.0]],
+      [25, [180.0, 296.0], [231.0, 296.0], [231.0, 345.0], [236.0, 345.0]]
+    ].freeze
 
     def electrical
-      t = 'v3.3 Electrical'
-      box(t, '200A panel, faces hall', 'Gray', [87.5, 91.5], [386.5, 401.0], [42.0, 82.0])
-      box(t, 'meter and emergency disconnect', 'Gray', [70.0, 82.0], [408.5, 414.0], [36.0, 72.0])
-      DEVICES.each do |x, y, z, f, _k|
+      t = 'v3.4 Electrical'
+      box(t, '200A panel, faces hall', 'Gray', [87.75, 91.5], [297.75, 312.25], [42.0, 82.0])
+      box(t, 'meter and 200A outdoor disconnect', 'Gray', [70.0, 82.0], [408.5, 414.0], [36.0, 72.0])
+      DEVICES.each do |x, y, z, f, k, c|
         b = (f == 1 ? F1 : F2) + z
-        box(t, 'receptacle', 'Orange', [x - 1.5, x + 1.5], [y - 1.5, y + 1.5], [b - 2.2, b + 2.2])
+        h = k == 'E' || k == 'H' ? 3.0 : 2.2
+        box(t, "circuit #{c}", k == 'E' || k == 'H' ? 'DarkOrange' : 'Orange', [x - 1.5, x + 1.5], [y - 1.5, y + 1.5], [b - h, b + h])
       end
       ALARMS.each do |x, y, f|
         b = f == 1 ? 110.5 : [under(x), RIDGE_BOT].min - 4
         box(t, 'smoke and CO alarm', 'Red', [x - 3, x + 3], [y - 3, y + 3], [b, b + 1.5])
       end
-      box('v3.3 Panel clearance', 'keep clear 30 x 36 x 78', 'Gold', [91.5, 127.5], [372.0, 402.0], [F1, F1 + 78], 0.25)
+      LIGHTS.each do |x, y, f|
+        next if y < 0 || y > LENGTH
+        b = f == 1 ? 111.0 : [under(x), RIDGE_BOT].min - 3
+        box(t, 'light', 'LightYellow', [x - 3, x + 3], [y - 3, y + 3], [b, b + 1.2])
+      end
+      w = 'v3.4 Wiring'
+      top = 115.0
+      pipe(w, 'home runs, panel to joists', 'Orange', [89.6, 305.0, 82.0], [89.6, 305.0, top], 3.0)
+      feeder = [[76.0, 411.0, 54.0], [76.0, 405.0, 54.0], [76.0, 405.0, top], [93.0, 405.0, top], [93.0, 308.0, top], [90.0, 308.0, top], [90.0, 308.0, 82.0]]
+      feeder.each_cons(2) { |a, b| pipe(w, 'service feeder, 4-wire SER cable', 'DimGray', a, b, 1.6) }
+      ROUTES.each do |c, *pts|
+        pts.each_cons(2) do |a, b|
+          pipe(w, "cable, circuit #{c}", 'Orange', [a[0], a[1], top], [b[0], b[1], top], 0.8) unless a == b
+        end
+      end
+      DEVICES.each do |x, y, z, fl, _k, c|
+        b = (fl == 1 ? F1 : F2) + z
+        pipe(w, "cable drop, circuit #{c}", 'Orange', [x, y, top], [x, y, b], 0.8)
+      end
+      box('v3.4 Panel clearance', 'keep clear 30 x 36 x 78', 'Gold', [91.5, 127.5], [290.0, 320.0], [F1, F1 + 78], 0.25)
     end
   end
 end
 
-GrindstoneV33.run
+GrindstoneV34.run

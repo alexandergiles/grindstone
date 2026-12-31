@@ -6,14 +6,15 @@ const LAYERS = {
   floors1: ['First floor', 0xc9a873, true], walls1: ['First floor walls', 0xf1f2f5, true], fixtures1: ['First floor fixtures', 0xffffff, true],
   floors2: ['Second floor', 0xc9a873, true], walls2: ['Second floor walls', 0xf1f2f5, true], fixtures2: ['Second floor fixtures', 0xffffff, true], stair: ['Stair', 0xb9854c, true],
   plumbing: ['Drains and vents', 0x0b7a53, true], water: ['Water supply', 0x1f5fa8, true],
-  electrical: ['Electrical', 0xd9650a, true], foundation: ['Foundation', 0xa9aeb7, true]
+  electrical: ['Electrical devices', 0xd9650a, true], wiring: ['Wiring', 0xe39a1f, true], foundation: ['Foundation', 0xa9aeb7, true]
 };
 const VIEWS = {
   outside: { on: Object.keys(LAYERS), pos: [-420, -400, 210] },
   first: { on: ['floors1', 'walls1', 'fixtures1', 'stair', 'foundation'], pos: [-300, -190, 560] },
   second: { on: ['floors2', 'walls2', 'fixtures2'], pos: [-300, -190, 560] },
   structure: { on: ['framing', 'foundation', 'floors1', 'floors2', 'stair'], pos: [-420, -400, 210] },
-  systems: { on: ['plumbing', 'water', 'electrical', 'fixtures1', 'fixtures2'], pos: [-420, 330, 170] }
+  plumbing: { on: ['plumbing', 'water', 'fixtures1', 'fixtures2'], pos: [-420, 330, 170] },
+  electrical: { on: ['electrical', 'wiring', 'floors1', 'walls1'], pos: [330, -300, 420] }
 };
 const box = document.getElementById('viewer');
 const msg = document.getElementById('viewer-msg');
